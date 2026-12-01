@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sənəd Portalı</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: Arial, Helvetica, sans-serif;
+    }
+
+    body {
+      min-height: 100vh;
+      background: #111827;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      position: relative;
+      overflow-x: hidden;
+    }
+
+    #screen-1 {
+      width: 100%;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+    }
+
+    .blurred-pdf {
+      position: fixed;
+      inset: 0;
+      background: #e5e7eb;
+      padding: 40px 24px;
+      filter: blur(8px);
+      transform: scale(1.05);
+      opacity: 0.9;
+      pointer-events: none;
+      user-select: none;
+      display: flex;
+      justify-content: center;
+      z-index: 1;
+    }
+
+    .pdf-sheet {
+      width: 100%;
+      max-width: 760px;
+      background: #ffffff;
+      padding: 44px;
+      border-radius: 6px;
+      color: #111827;
+    }
+
+    .pdf-top {
+      display: flex;
+      justify-content: space-between;
+      border-bottom: 2px solid #d1d5db;
+      padding-bottom: 14px;
+      margin-bottom: 22px;
+      font-size: 14px;
+      color: #4b5563;
+    }
+
+    .pdf-heading {
+      font-size: 22px;
+      font-weight: 700;
+      margin-bottom: 16px;
+    }
+
+    .pdf-bar {
+      height: 12px;
+      background: #d1d5db;
+      border-radius: 6px;
+      margin-bottom: 12px;
+    }
+
+    .pdf-bar.short {
+      width: 60%;
+    }
+
+    .login-card {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      max-width: 390px;
+      background: #ffffff;
+      border-radius: 12px;
+      padding: 28px 24px;
+      box-shadow: 0 20px 45px rgba(0, 0, 0, 0.45);
+    }
+
+    h1 {
+      font-size: 20px;
+      color: #111827;
+      margin-bottom: 18px;
+    }
+
+    label {
+      display: block;
+      font-size: 13px;
+      font-weight: 600;
+      color: #374151;
+      margin-bottom: 6px;
+    }
+
+    input {
+      width: 100%;
+      padding: 11px 12px;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      font-size: 14px;
+      margin-bottom: 14px;
+      outline: none;
+    }
+
+    input:focus {
+      border-color: #2563eb;
+    }
+
+    .btn-primary {
+      width: 100%;
+      padding: 12px;
+      background: #2563eb;
+      color: #ffffff;
+      border: none;
+      border-radius: 8px;
+      font-size: 14.5px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .btn-primary:hover {
+      background: #1d4ed8;
+    }
+
+    #screen-2 {
+      display: none;
+      width: 100%;
+      max-width: 480px;
+      background: #ffffff;
+      border-radius: 14px;
+      padding: 30px 26px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+      z-index: 5;
+    }
+
+    .info-box {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 10px;
+      padding: 14px;
+      margin: 16px 0 20px;
+      font-size: 13.5px;
+      color: #1e293b;
+      line-height: 1.5;
+    }
+
+    .btn-secondary {
+      width: 100%;
+      padding: 11px;
+      background: #334155;
+      color: #ffffff;
+      border: none;
+      border-radius: 8px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .btn-secondary:hover {
+      background: #1e293b;
+    }
+  </style>
+</head>
+<body>
+
+  <section id="screen-1">
+    <div class="blurred-pdf" aria-hidden="true">
+      <div class="pdf-sheet">
+        <div class="pdf-top">
+          <span>SƏNƏD.PDF</span>
+          <span>PDF</span>
+        </div>
+        <div class="pdf-heading">Sənəd</div>
+        <div class="pdf-bar"></div>
+        <div class="pdf-bar"></div>
+        <div class="pdf-bar short"></div>
+        <div class="pdf-bar"></div>
+        <div class="pdf-bar short"></div>
+      </div>
+    </div>
+
+    <div class="login-card">
+      <h1>Daxil olun</h1>
+      <form id="loginForm">
+        <label for="username">İstifadəçi adı</label>
+        <input id="username" type="text" required />
+
+        <label for="password">Şifrə</label>
+        <input id="password" type="password" required />
+
+        <button type="submit" class="btn-primary">Daxil ol</button>
+      </form>
+    </div>
+  </section>
+
+  <section id="screen-2">
+    <h2>Fişinq simulyasiyası</h2>
+    <div class="info-box">
+      Məlumatlar heç bir serverə göndərilmədi. Bu səhifə tədris simulyasiyasıdır.
+    </div>
+    <button type="button" id="backBtn" class="btn-secondary">Geri qayıt</button>
+  </section>
+
+  <script>
+    const screen1 = document.getElementById("screen-1");
+    const screen2 = document.getElementById("screen-2");
+    const loginForm = document.getElementById("loginForm");
+    const backBtn = document.getElementById("backBtn");
+
+    loginForm.addEventListener("submit", function (e) {
+      e.preventDefault();
+      document.getElementById("password").value = "";
+      screen1.style.display = "none";
+      screen2.style.display = "block";
+    });
+
+    backBtn.addEventListener("click", function () {
+      document.getElementById("username").value = "";
+      screen2.style.display = "none";
+      screen1.style.display = "flex";
+    });
+  </script>
+</body>
+</html>
